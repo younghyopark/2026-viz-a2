@@ -1,0 +1,144 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+	<title>Vis & Society Assignment 2</title>
+	<link rel="stylesheet" href="https://vis-society.github.io/assignments/report.css" />
+</head>
+
+<body>
+	<header>
+		<h1>
+			<small>Assignment 2</small>
+			Exploratory Data Analysis
+		</h1>
+
+		<p>
+			<strong>Younghyo Park</strong> - <em>younghyo@mit.edu</em>
+		</p>
+	</header>
+	<main>
+		<section>
+			<h2>Subtheme: Transit-Oriented Development</h2>
+
+			<h3>Overall Analysis Questions</h3>
+			<ol>
+				<li><strong>How does single-family zoning restrictiveness vary across Metro Boston municipalities, and does it conflict with the goals of the MBTA Communities Act?</strong>
+					Massachusetts's 2021 MBTA Communities Act requires municipalities served by the MBTA to zone for multi-family housing near transit stations. Yet many of these very communities have historically zoned overwhelmingly for single-family homes. Motivated by the <em>"Exclusionary by Design"</em> report and the City of Somerville's zoning history, I investigate whether the municipalities most in need of reform are also the most resistant to density.
+				</li>
+				<li><strong>How does proximity to transit shape housing market dynamics - including prices and investor activity?</strong>
+					Transit-oriented development theory predicts that proximity to rail transit capitalizes into property values. Using 49,000+ residential sales in Boston (2000-2023) and MBTA rail stop locations, I explore whether a measurable transit premium exists, whether it varies by neighborhood context, and whether investors disproportionately target transit-adjacent areas.
+				</li>
+				<li><strong>Do single-family zoned municipalities have different demographic profiles than permissive ones?</strong>
+					The background readings highlight that exclusionary zoning has historically been used as a tool for racial and economic segregation. I test whether this pattern holds in Metro Boston today: are single-family zoned municipalities whiter and wealthier than those allowing denser housing?
+				</li>
+			</ol>
+		</section>
+
+		<section>
+			<h2>Discoveries & Insights</h2>
+
+			<h3>Phase 1: Data Overview</h3>
+
+			<figure>
+				<img src="images/fig1_overview_map.png" alt="Map of Metro Boston where MBTA rail lines and stops are colored by the single-family zoning restrictiveness of the municipality they pass through" />
+				<figcaption>
+				<strong>Figure 1: Where Does MBTA Rail Pass Through Exclusionary Zoning?</strong>
+				Rather than coloring municipalities, this map colors the MBTA rail lines and stops themselves by the single-family zoning restrictiveness of the municipality they pass through - blue indicates permissive areas (under 30% single-family zoning), red indicates restrictive areas (over 70%). Municipalities appear as a subtle tinted background. The result makes the paradox viscerally clear: commuter rail lines start blue in the urban core (Boston, Cambridge, Somerville) and turn red as they radiate into suburban towns like Wellesley, Needham, Weston, and Dover - communities where 80-100% of residential land is zoned exclusively for single-family homes. Every red segment represents a stretch of publicly-funded transit infrastructure running through a municipality where it is illegal to build apartments near the station. This is the core tension that the 2021 MBTA Communities Act was designed to address.
+				</figcaption>
+			</figure>
+
+			<figure>
+				<img src="images/fig2_data_quality.png" alt="Annotated histogram showing the distribution of single-family zoning percentage across 101 Metro Boston municipalities" />
+				<figcaption>
+				<strong>Figure 2: Metro Boston Is Polarized - Most Municipalities Are Either Highly Permissive or Highly Restrictive.</strong>
+				This histogram profiles the distribution of single-family zoning across all 101 municipalities, with bars colored by zoning category (blue = permissive, salmon = moderate, red = restrictive). The distribution is strikingly bimodal rather than gradual: a large cluster of municipalities zones less than 10% of their residential land as single-family only (the urban cores), while a long tail of 33 municipalities zones over 80% as single-family (the exclusionary suburbs). Very few municipalities fall in between. The median sits at just 25%, pulled down by dense cities, but this masks the polarization. This shape tells us that Metro Boston is not on a smooth urban-to-suburban spectrum - it is sharply divided between communities that welcome housing diversity and communities that effectively ban it through zoning.
+				</figcaption>
+			</figure>
+
+			<h3>Question 1: Zoning Restrictiveness and the MBTA Communities Act</h3>
+
+			<figure>
+				<img src="images/fig3_sf_zoning_ranking.png" alt="100% stacked bar chart showing the share of permissive, moderate, and restrictive municipalities by transit access level" />
+				<figcaption>
+				<strong>Figure 3: Commuter Rail Suburbs Are the Epicenter of Restrictive Zoning.</strong>
+				To understand where restrictive zoning concentrates, I classified each municipality by its highest-capacity MBTA service - Rapid Transit (subway/light rail), Commuter Rail, Bus/Ferry Only, or No MBTA Service - using a spatial join of all 7,087 transit stops to municipal boundaries. This 100% stacked bar chart shows the share of municipalities in each transit category that fall into permissive (&lt;30% SF), moderate (30-70%), or restrictive (&gt;70% SF) zoning. The result is striking: commuter rail suburbs are split almost evenly, with 20 of 44 zoning more than 70% of their residential land exclusively single-family. By contrast, rapid-transit cities are predominantly permissive (6 of 11), and bus/ferry-only towns skew permissive as well. Even among municipalities with no MBTA service, 12 of 30 are restrictive. The chart makes clear that the MBTA Communities Act's greatest challenge lies not in Boston's urban core but in the ring of commuter rail suburbs that benefit from regional transit while maintaining exclusionary land use.
+				</figcaption>
+			</figure>
+
+			<figure>
+				<img src="images/fig4_sf_zoning_map.png" alt="Map of Metro Boston municipalities colored by transit type with diagonal hatching on restrictively zoned communities" />
+				<figcaption>
+				<strong>Figure 4: Where Are the Resistant Suburbs?</strong>
+				This map colors each municipality by its highest-capacity MBTA service - red for rapid transit (subway/light rail), blue for commuter rail, green for bus/ferry only, and gray for no MBTA service. Diagonal hatching marks municipalities that zone more than 70% of residential land exclusively single-family. The spatial pattern is immediately legible: the hatched, restrictively zoned communities form a nearly continuous ring of blue commuter rail suburbs surrounding the permissive urban core. Towns like Weston, Wellesley, Needham, and Dover - all served by commuter rail - are both hatched and blue, meaning they benefit from regional transit while maintaining exclusionary land use. By contrast, the rapid-transit municipalities closest to Boston (Cambridge, Somerville, Brookline) are largely un-hatched. This map makes the geographic structure of zoning resistance clear: the MBTA Communities Act's hardest compliance battles will be fought not in the urban core but in the suburban commuter rail ring.
+				</figcaption>
+			</figure>
+
+			<figure>
+				<img src="images/fig5_sf_vs_transit.png" alt="Horizontal bar chart showing the percentage of station-area land zoned single-family only for each rail-served municipality, colored by dominant rail type" />
+				<figcaption>
+				<strong>Figure 5: Zoning Near Rail Stations - Quantifying the MBTA Communities Act Conflict.</strong>
+				To move from municipality-wide zoning statistics to the specific policy question - what is actually zoned near transit stations? - I computed a 0.5-mile buffer around every rail stop, intersected it with zoning geometry, and calculated what percentage of that station-area land is zoned exclusively single-family in each municipality. The bar chart ranks all 34 municipalities that have any single-family zoning within half a mile of rail (29 additional municipalities with 0% SF near rail are omitted). Bar color encodes the dominant rail type: blue for commuter rail, red for rapid transit. The result sharpens the story from Figure 3: 15 of 63 rail-served municipalities zone ≥70% of their station-area land exclusively single-family - with 6 towns at a full 100%. Nearly all of these worst offenders are commuter rail suburbs (blue bars above the dashed threshold). The few rapid-transit municipalities that appear (Milton at 99%, Newton at 72%) are notable exceptions. This figure directly quantifies the gap between the MBTA Communities Act's mandate - allow multi-family housing near stations - and the on-the-ground zoning reality in suburban Massachusetts.
+				</figcaption>
+			</figure>
+
+			<h3>Question 2: Transit Proximity, Housing Prices, and Investor Activity</h3>
+
+			<figure>
+				<img src="images/fig6_price_vs_transit.png" alt="Dumbbell chart and bar chart showing within-neighborhood transit premium or discount for Boston condos" />
+				<figcaption>
+				<strong>Figure 6: The Transit Premium Depends on the Neighborhood.</strong>
+				Does proximity to rail increase property values? The answer is: it depends. Using 43,000+ condo sales in Boston (2000-2022), I computed within-neighborhood comparisons of price per square foot for units within a 5-minute walk of rail (≤0.25 mi) versus those further away. The left panel shows median $/sf for each group by neighborhood; the right panel ranks the resulting premium or discount. Only 4 of 10 neighborhoods with sufficient data show a positive transit premium. Fenway (+11%) and Back Bay (+3%) reward rail proximity - likely driven by student and young professional demand - while luxury markets like Seaport (-45%), Beacon Hill (-7%), and the Financial District (-12%) actually penalize it. This finding challenges the simple "transit = higher prices" narrative: in wealthy neighborhoods, buyers may prefer quiet streets away from stations, while in transit-dependent areas, proximity is genuinely valued. The policy implication is that MBTA Communities Act reforms may have heterogeneous effects on land values depending on local market context.
+				</figcaption>
+			</figure>
+
+			<figure>
+				<img src="images/fig7_price_trends.png" alt="Line chart showing transit premium trends by Boston neighborhood from 2000 to 2022" />
+				<figcaption>
+				<strong>Figure 7: Transit Premium Evolution by Neighborhood.</strong>
+				This time-series tracks how the transit premium (price per sqft for near-rail vs. far-from-rail condos) has evolved across four Boston neighborhoods. The story varies dramatically by location: Fenway (green) shows a consistent premium throughout, while Longwood (red) underwent a striking reversal - from a 15% discount in 2000 to a 6% premium by 2022. Back Bay (purple) shifted from premium to slight discount, possibly reflecting saturation of transit-accessible luxury inventory. South End (blue) maintained moderate premiums that have gradually compressed. These divergent trajectories suggest the transit premium isn't a fixed market feature but rather evolves with neighborhood demographics, development patterns, and changing transit preferences.
+				</figcaption>
+			</figure>
+
+			<figure>
+				<img src="images/fig8_investor_activity.png" alt="Bar charts of LLC buyer rate by distance to rail transit for condos" />
+				<figcaption>
+				<strong>Figure 8: Investors Target Transit-Adjacent Properties.</strong>
+				To investigate whether investors disproportionately target transit-adjacent areas, I computed LLC (Limited Liability Company) buyer rates by distance to rail. When a property is purchased by an LLC rather than an individual, it typically indicates investor activity - landlords, flippers, or institutional buyers rather than owner-occupants. Left panel: Among condos, LLC buyers are clearly more active near transit (4.8% within 0.25 mi vs. 2.2% at 1-2 mi), with a clear downward trend as distance increases. Right panel: This pattern holds across ALL residential property types - but is strongest for 3-family homes (+8.2 percentage points near transit). These multi-unit buildings often house lower-income renters, making investor targeting particularly concerning for displacement. The data suggest transit proximity is indeed a factor in investor decision-making, with potential implications for housing stability in transit-accessible neighborhoods.
+				</figcaption>
+			</figure>
+
+			<h3>Question 3: Demographics and Zoning</h3>
+
+			<figure>
+				<img src="images/fig9_demographics.png" alt="Scatter plots showing no correlation between zoning restrictiveness and demographics" />
+				<figcaption>
+				<strong>Figure 9: A Surprising Null Finding - Zoning Restrictiveness Does Not Predict Demographics.</strong>
+				Contrary to expectations from the literature, this analysis finds essentially no correlation between single-family zoning and racial composition (r = 0.04) or income (r = 0.08) at the municipality level. Left panel: Restrictive municipalities average 12.7% non-white vs. 11.3% for permissive ones - nearly identical. Key outliers challenge the narrative: Randolph zones 98% single-family yet is 67% non-white, while Lexington has 0% single-family zoning but is 77% white. Right panel: Average incomes are also similar ($134K restrictive vs. $129K permissive). This null finding suggests that the relationship between zoning and segregation may be more complex than commonly assumed - or that it operates at a finer geographic scale than municipalities, perhaps at the neighborhood or census tract level within cities.
+				</figcaption>
+			</figure>
+
+			<figure>
+				<img src="images/fig12_race_map.png" alt="Side-by-side maps comparing zoning restrictiveness and racial diversity across Metro Boston" />
+				<figcaption>
+				<strong>Figure 10: Side-by-Side - Zoning Restrictiveness vs. Racial Diversity.</strong>
+				These paired maps visually test whether restrictive zoning and racial homogeneity overlap. Left: Zoning varies dramatically across the region - restrictive municipalities (red/orange) are scattered throughout, intermixed with permissive ones (blue). Right: Racial composition is far more uniform - nearly the entire region is blue (predominantly white), with only Boston and Brockton showing significant diversity. The key insight: if restrictive zoning caused racial exclusion, we'd expect the red areas on the left to correspond to the bluest (whitest) areas on the right. Instead, restrictive suburbs are no whiter than permissive ones - both hover around 85-95% white. The left map shows policy variation; the right map shows demographic uniformity. This disconnect reinforces the null finding: at the municipal level in Metro Boston today, zoning type does not predict racial composition.
+				</figcaption>
+			</figure>
+		</section>
+
+		<section>
+			<h2>Summary</h2>
+
+			<p>This exploratory analysis examined the intersection of transit access, zoning policy, housing markets, and demographics across 101 Metro Boston municipalities. Three interconnected findings emerged:</p>
+
+			<p>First, <strong>zoning restrictiveness is paradoxically highest among MBTA Communities</strong> - the very municipalities that the state now requires to allow denser housing near transit. Of the 33 municipalities zoning over 80% of residential land as single-family, nearly all are MBTA Communities, revealing a fundamental tension between decades of exclusionary land use and Massachusetts's recent reform efforts.</p>
+
+			<p>Second, <strong>the transit premium is real but highly context-dependent</strong>. Proximity to rail increases prices in some Boston neighborhoods (Fenway +11%, Back Bay +3%) but actually decreases them in others (Seaport -45%, Beacon Hill -7%). This heterogeneity challenges simple assumptions about transit-oriented development. Meanwhile, investors clearly target transit-adjacent properties - LLC buyer rates are more than double near rail stations compared to distant areas, particularly for multi-family buildings, raising concerns about displacement in transit-rich neighborhoods.</p>
+
+			<p>Third, <strong>the expected correlation between single-family zoning and demographics is surprisingly weak</strong>. At the municipality level, zoning restrictiveness shows essentially no relationship with racial composition or income levels. Restrictive and permissive municipalities have nearly identical demographic profiles on average. This null finding challenges common assumptions and suggests that the zoning-segregation link may operate at finer geographic scales (neighborhoods, census tracts) or through historical mechanisms not captured by current demographic snapshots.</p>
+
+			<p>Taken together, these findings complicate the conventional narrative about zoning and segregation. While restrictive zoning clearly conflicts with transit-oriented development goals and investor activity near transit raises displacement concerns, the expected demographic correlates of exclusionary zoning do not appear at the municipal level in Metro Boston. This may reflect the region's overall demographic homogeneity, historical patterns not captured by current snapshots, or dynamics operating at finer geographic scales. The MBTA Communities Act represents a significant policy intervention, but this analysis suggests its effects may be more about housing supply and transit efficiency than about racial or economic integration - at least at the municipal level. Future work could examine within-municipality variation or track demographic changes following Act compliance.</p>
+		</section>
+	</main>
+</body>
+</html>

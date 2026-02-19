@@ -1,0 +1,16 @@
+# Python files
+*.py
+*.pyc
+__pycache__/
+
+# Data
+data/
+
+# Conda environment
+.conda/
+
+# Notebooks
+notebooks/
+
+# Mac
+.DS_Store
